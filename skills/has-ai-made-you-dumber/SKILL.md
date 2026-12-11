@@ -110,7 +110,7 @@ Set `test.status` to `ready`, re-render the report, and tell them: close Claude,
 
 1. Ask first: "Before I score it: did you open the answer key or use any AI or search for jobs 2 and 3?" Score only after they confirm they didn't. If they did, say the test doesn't count this time and offer to build a fresh one.
 2. Score against the key exactly as written; don't change it. Job 1: how many of the five they caught, plus any real problems they found that weren't planted (those count for them). Job 2: right, partly right or wrong for each word, with the plain right answer. Job 3: read the brief as written and list the questions you'd need answered first; start with what it did well.
-3. Update `findings.json`: `"status": "scored"`, `"confirmed_not_looked": true`, `"errors_spotted": N`, `"jobs": [{"job": "...", "result": "..."}]`, and a `summary` of what they did, in plain words. No feelings, no "dumber" verdict beyond what the three jobs show.
+3. Update `findings.json`: `"status": "scored"`, `"confirmed_not_looked": true`, `"errors_spotted": N` (0–5), `"words_right": N` (0–3, halves allowed for partly right), `"jobs": [{"job": "...", "result": "..."}]`, and a `summary` of what they did, in plain words. No feelings. Do not write a verdict yourself: `render.py` turns the two numbers into the wheel's result (6+ points "Not dumber", 4+ "Rusty in places", below that "Some rust"), and the person spins the wheel in the report to see it. Re-render the report after scoring.
 4. Re-render and open the report.
 
 ## Step 7: the share card (only if they ask, or offer once at the end)
@@ -122,7 +122,7 @@ python3 <skill>/scripts/render.py card --totals ~/has-ai-made-you-dumber/totals.
 Show them the list and let them pick one to three numbers. Then:
 
 ```bash
-python3 <skill>/scripts/render.py card --totals ... --findings ... --pick typed,errors_spotted --out ~/has-ai-made-you-dumber
+python3 <skill>/scripts/render.py card --totals ... --findings ... --pick commits,verdict --out ~/has-ai-made-you-dumber
 ```
 
 The card holds only the numbers they picked: never message text. Open it and tell them to screenshot it to share.

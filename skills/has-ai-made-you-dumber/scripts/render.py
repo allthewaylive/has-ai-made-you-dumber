@@ -26,9 +26,56 @@ def sticker(name):
         return 'data:image/webp;base64,' + base64.b64encode(f.read()).decode()
 
 
+def tweak(pose, cls=''):
+    """Tweak, the series mascot: two frames stacked; CSS flips between them."""
+    one = lambda k, c: f'<svg class="{c}" viewBox="0 0 72 88" aria-hidden="true" focusable="false"><use href="#t-{pose}{k}"/></svg>'
+    return f'<span class="tw {cls}" data-pose="{pose}" aria-hidden="true">{one("", "a")}{one("-b", "b")}</span>'
+
+
+# The wheel's slices. It always lands on the true result: the test's verdict, or "Your test decides".
+WHEEL = ['Not dumber', 'Genius loading…', 'Rusty in places', 'Ask Pete', 'Your test decides', 'Some rust', 'Sharper than ever?', 'Too soon to tell']
+
+
+def verdict(test):
+    """(slice, headline, detail). Only a scored Claude-off test can say anything; the history can't."""
+    if test.get('status') != 'scored':
+        return ('Your test decides', 'Your test decides.',
+                "Your history shows how you work <i>with</i> Claude, not what you can do without it. So the wheel can't say yet. Your 45-minute Claude-off test can.")
+    er, wr = test.get('errors_spotted', 0), test.get('words_right', 0)
+    pts = er + wr
+    detail = f'With Claude off you spotted {er} of 5 planted errors and explained {wr:g} of 3 words.'
+    if pts >= 6: return ('Not dumber', 'Not dumber.', detail)
+    if pts >= 4: return ('Rusty in places', 'Not dumber. Rusty in places.', detail + ' The rusty bits are named below.')
+    return ('Some rust', 'Some rust, and now you know exactly where.', detail + ' Each gap is named below, with the plain answer.')
+
+
+def story(t, f=None):
+    """Numbers that compare something, for the tiles and the card. key -> (big, label)."""
+    k = {}
+    g = (t.get('git') or {}).get('by_month', {})
+    first = min((m for m, v in g.items() if v['with_claude_coauthor_line']), default=None)
+    if first:
+        before = sum(v['commits'] for m, v in g.items() if m < first); since = sum(v['commits'] for m, v in g.items() if m >= first)
+        k['commits'] = (f'{before:,} → {since:,}', f'commits in my repos before Claude co-wrote one, and since ({datetime.date(int(first[:4]), int(first[5:]), 1):%b %Y})')
+    m = t['messages']; tot = m['typed'] + m['button_replies']
+    if m['button_replies'] and tot:
+        k['buttons'] = (f'1 in {round(tot / m["button_replies"])}', 'of my replies were a click on a button Claude offered')
+    if m.get('median_words_typed'):
+        k['words'] = (f'{m["median_words_typed"]} words', 'in a typical message I type to Claude')
+    test = (f or {}).get('test', {})
+    if test.get('status') == 'scored':
+        k['verdict'] = (verdict(test)[1].split('.')[0] + '.', 'my Claude-off test result')
+        k['errors_spotted'] = (f"{test.get('errors_spotted', 0)}/5", 'planted errors I spotted, Claude off')
+        k['words_right'] = (f"{test.get('words_right', 0):g}/3", 'technical words I explained, Claude off')
+    return k
+
+
 def fill(tpl, **kw):
     s = open(os.path.join(TPL, tpl)).read()
     s = re.sub(r'\{\{S_(\w+)\}\}', lambda m: sticker(m.group(1)), s)
+    s = re.sub(r'\{\{FONT_(\w+)\}\}', lambda m: 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(TPL, 'fonts', m.group(1) + '.woff2'), 'rb').read()).decode(), s)
+    s = s.replace('{{TWEAK_DEFS}}', open(os.path.join(TPL, 'tweak.svg')).read().split('\n', 1)[1])
+    s = re.sub(r'\{\{T_(\w+)\}\}', lambda m: tweak(m.group(1)), s)
     for k, v in kw.items(): s = s.replace('{{%s}}' % k, v)
     left = re.findall(r'\{\{\w+\}\}', s)
     assert not left, f'unfilled slots in {tpl}: {left}'
@@ -106,22 +153,45 @@ def months_html(t):
 
 
 def tiles(t):
-    out = [(t['projects']['folders_worked_in'], 'project folders worked in'), (t['projects']['sessions'], 'sessions'),
-           (t['messages']['typed'], 'messages you typed')]
-    if t.get('git', {}).get('commits_total'): out.append((f"{t['git']['commits_total']:,}", 'commits in your repos, all time (mostly made by Claude at your direction)'))
-    return ''.join(f'<div class="tile"><b>{v}</b><span>{e(l)}</span></div>' for v, l in out)
+    out = [(t['projects']['folders_worked_in'], f"projects in the {span_days(t)} days this history covers")] + [story(t)[k] for k in ('commits', 'buttons') if k in story(t)]
+    you = lambda l: l.replace('my ', 'your ').replace('I ', 'you ')
+    return ''.join(f'<div class="tile"><b>{e(str(v))}</b><span>{e(you(l))}</span></div>' for v, l in out)
+
+
+def span_days(t):
+    s = t['scope']
+    return (datetime.date.fromisoformat(s['last_message'][:10]) - datetime.date.fromisoformat(s['first_message'][:10])).days + 1 if s.get('first_message') else 0
+
+
+def wheel_svg(target):
+    """An SVG wheel, slices drawn from WHEEL; JS spins it so `target` ends under the pointer."""
+    import math
+    n, r, out = len(WHEEL), 150, []
+    fills = ['#F2A839', '#F0E9D6', '#E84A2C', '#fff', '#7CB89A', '#F0E9D6', '#F2A839', '#fff']
+    inks = ['#181410'] * 8
+    for i, label in enumerate(WHEEL):
+        a0, a1 = 2 * math.pi * i / n - math.pi / 2, 2 * math.pi * (i + 1) / n - math.pi / 2
+        p = f'M0 0L{r * math.cos(a0):.1f} {r * math.sin(a0):.1f}A{r} {r} 0 0 1 {r * math.cos(a1):.1f} {r * math.sin(a1):.1f}Z'
+        mid = 360 * (i + .5) / n
+        out.append(f'<path d="{p}" fill="{fills[i]}" stroke="#181410" stroke-width="3"/>'
+                   f'<text transform="rotate({mid - 90:.1f}) translate(84 0)" text-anchor="middle" dominant-baseline="middle" fill="{inks[i]}">{e(label)}</text>')
+    return (f'<svg class="wheel" viewBox="-160 -160 320 320" data-target="{WHEEL.index(target)}" data-n="{n}" aria-hidden="true">'
+            f'<circle r="156" fill="#181410"/><g class="spin">{"".join(out)}<circle r="22" fill="#181410"/><circle r="9" fill="#E84A2C"/></g></svg>')
 
 
 def answer_html(t, test):
+    target, head, detail = verdict(test)
+    jobs = ''.join(f'<li><b>{e(j["job"])}:</b> {e(j["result"])}</li>' for j in test.get('jobs', []))
     if test.get('status') == 'scored':
-        jobs = ''.join(f'<li><b>{e(j["job"])}:</b> {e(j["result"])}</li>' for j in test.get('jobs', []))
-        return f'<p>From your Claude-off test{" (the fixed sample test)" if test.get("kind") == "fallback" else ""}: {e(test.get("summary", ""))}</p><ul>{jobs}</ul>'
-    why = ''
-    if test.get('kind') == 'fallback':
-        why = ' Your history here was too thin to build a test from your own work, so it is the fixed sample test.' if t.get('thin_history') else f' It is the fixed sample test: {e(test.get("fallback_reason", ""))}.'
-    ready = f' Your test is ready: open <a href="test-paper.html">test-paper.html</a> in this folder.{why}' if test.get('status') == 'ready' else ' Ask Claude to "set up my test" when you have 45 minutes.'
-    return ("<p>Your history can't answer that. It shows how you work <i>with</i> Claude, not what you can do without it. "
-            f"Your Claude-off test can.{ready}</p>")
+        after = (f'<p>{e(test.get("summary", ""))}</p><ul>{jobs}</ul>'
+                 + ('<p class="small">This was the fixed sample test.</p>' if test.get('kind') == 'fallback' else ''))
+    else:
+        why = ''
+        if test.get('kind') == 'fallback':
+            why = ' Your history here was too thin to build a test from your own work, so it is the fixed sample test.' if t.get('thin_history') else f' It is the fixed sample test: {e(test.get("fallback_reason", ""))}.'
+        after = (f'<p class="cta"><a href="test-paper.html">Open your test paper</a> <span class="small">Close Claude, take 45 minutes, then come back and say "score my test". The wheel will spin for real.{why}</span></p>'
+                 if test.get('status') == 'ready' else '<p>Ask Claude to "set up my test" when you have 45 minutes.</p>')
+    return {'WHEEL': wheel_svg(target), 'V_HEAD': e(head), 'V_DETAIL': detail if test.get('status') != 'scored' else e(detail), 'V_AFTER': after}
 
 
 def read_html(f):
@@ -147,7 +217,7 @@ def report(t, f, out):
     if bad:
         print('Report not written. Fix these first:\n- ' + '\n- '.join(bad), file=sys.stderr); return 1
     page = fill('template.html', TITLE='Has AI made you dumber? Your report', SCOPE=e(scope_line(t)),
-                ANSWER=answer_html(t, f.get('test', {})), BUILT_TILES=tiles(t), BUILT=findings_html(f['built']),
+                **answer_html(t, f.get('test', {})), BUILT_TILES=tiles(t), BUILT=findings_html(f['built']),
                 STUCK=findings_html(f.get('stuck', [])), SLIPS=findings_html(f.get('slips', [])), MOVED=findings_html(f.get('moved', [])),
                 MONTHS=months_html(t), READ=read_html(f), CLEANING=cleaning_html(t), LINK=LINK, LINK_TEXT=LINK_TEXT)
     os.makedirs(out, exist_ok=True)
@@ -156,21 +226,13 @@ def report(t, f, out):
 
 
 def card_keys(t, f):
-    k = {'typed': (t['messages']['typed'], 'messages I typed'), 'sessions': (t['projects']['sessions'], 'sessions'),
-         'projects': (t['projects']['folders_worked_in'], 'project folders'),
-         'median_words': (t['messages']['median_words_typed'], 'median words a message'),
-         'button_replies': (t['messages']['button_replies'], 'reply-button picks')}
-    if t.get('git', {}).get('commits_total'): k['commits'] = (f"{t['git']['commits_total']:,}", 'commits')
-    test = (f or {}).get('test', {})
-    if test.get('status') == 'scored' and isinstance(test.get('errors_spotted'), int):
-        k['errors_spotted'] = (f"{test['errors_spotted']}/5", 'planted errors spotted, Claude off')
-    return k
+    return story(t, f)
 
 
 def card(t, f, pick, out):
     keys = card_keys(t, f)
     unknown = [p for p in pick if p not in keys]
-    if unknown or not 1 <= len(pick) <= 3: sys.exit(f'Pick 1 to 3 of: {", ".join(keys)}' + (f' (unknown: {unknown})' if unknown else ''))
+    if unknown or not 1 <= len(pick) <= 3 or not keys: sys.exit(f'Pick 1 to 3 of: {", ".join(keys)}' + (f' (unknown: {unknown})' if unknown else ''))
     nums = ''.join(f'<div class="num"><b>{e(str(keys[p][0]))}</b><span>{e(keys[p][1])}</span></div>' for p in pick)
     alt = 'Has AI made you dumber? ' + ', '.join(f'{keys[p][0]} {keys[p][1]}' for p in pick) + '. A Digital Vision exercise.'
     os.makedirs(out, exist_ok=True)
@@ -217,11 +279,13 @@ def selftest():
     d = tempfile.mkdtemp()
     assert report(t, good, d) == 0
     page = open(os.path.join(d, 'report.html')).read()
-    assert page.index("What you've built") < page.index('Where Claude slips') and 'nothing leaves' not in page.lower()
+    assert page.index("What you've built") < page.index('Spin the wheel') < page.index('Where Claude slips') and 'nothing leaves' not in page.lower()
     assert 'data:image/webp;base64,' in page
-    card(t, good, ['typed', 'sessions'], d)
+    card(t, good, ['buttons', 'words'], d)
     c = open(os.path.join(d, 'card.html')).read()
-    assert 'why are you asking' not in c and '>3<' in c
+    assert 'why are you asking' not in c and '1 in 4' in c and '4 words' in c
+    assert verdict({'status': 'scored', 'errors_spotted': 5, 'words_right': 2})[0] == 'Not dumber' and verdict({})[0] == 'Your test decides'
+    assert all(verdict({'status': 'scored', 'errors_spotted': a, 'words_right': b})[0] in WHEEL for a in range(6) for b in (0, 1.5, 3))
     print('selftest OK')
 
 

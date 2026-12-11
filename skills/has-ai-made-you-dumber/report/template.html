@@ -5,97 +5,158 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title>
 <style>
+@font-face{font-family:'Bitcount Prop Single';src:url({{FONT_bitcount}}) format('woff2');font-weight:300 700;font-display:block}
+@font-face{font-family:'Plus Jakarta Sans';src:url({{FONT_jakarta}}) format('woff2');font-weight:200 800;font-display:swap}
 :root{--paper:#F0E9D6;--ink:#181410;--coral:#E84A2C;--amber:#F2A839;--mint:#7CB89A;--soft:#5c5448;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  --k:#181410;--p:#F0E9D6;--c:#E84A2C;--m:#7CB89A;--a:#F2A839;--pd:#D6CCB0;--ce:#B93C22;--pw:#FBF7EA;
+  --bit:'Bitcount Prop Single',ui-monospace,Menlo,monospace;--sans:'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
-main{max-width:860px;margin:0 auto;padding:40px 22px 80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden}
+main{max-width:880px;margin:0 auto;padding:40px 22px 90px}
 a{color:var(--ink);text-underline-offset:3px}
 a:focus-visible,.scroll:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-h1,h2{font-family:var(--mono);letter-spacing:-.02em;line-height:1.1;margin:0}
-h1{font-size:clamp(38px,7vw,68px);max-width:11ch}
-h2{font-size:28px}
-.mast{position:relative;border:2px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink);padding:34px 30px 30px;margin-bottom:44px}
+h1,h2{font-family:var(--bit);font-weight:600;line-height:1;margin:0}
+h1{font-size:clamp(46px,8.5vw,86px);max-width:9ch}
+h2{font-size:clamp(30px,4.6vw,40px)}
+.mast{position:relative;border:2px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink);padding:42px 30px 32px;margin-bottom:56px}
 .bar{display:flex;gap:6px;position:absolute;top:10px;right:12px}.bar i{width:12px;height:12px;border:2px solid var(--ink)}
-.scope{font-family:var(--mono);font-size:14px;margin:18px 0 0}
-.privacy{font-size:15px;margin:10px 0 0;max-width:46ch}
-.stk{position:absolute;width:150px;height:auto;filter:drop-shadow(3px 4px 0 rgba(24,20,16,.25))}
-.mast .s1{right:26px;top:28px;--r:6deg}.mast .s2{right:36px;bottom:-38px;width:130px;--r:-7deg}
-.answer{margin-top:0;display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:center;background:var(--amber);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px 26px;margin:0 0 50px}
-.answer p{margin:6px 0 0}.answer .stk{position:static;width:150px;--r:4deg}
-section{position:relative;margin:0 0 54px}
-section>header{display:flex;align-items:center;gap:16px;margin-bottom:14px}
-section>header .stk{position:static;width:96px;--r:-5deg}
+.scope{font-family:var(--bit);font-size:16px;margin:20px 0 0;max-width:44ch}
+.privacy{font-size:15px;margin:12px 0 0;max-width:44ch}
+.mast>.tw{position:absolute;right:34px;bottom:-24px;width:min(230px,30vw)}
+.stk{position:absolute;height:auto;filter:drop-shadow(3px 4px 0 rgba(24,20,16,.25));transform:rotate(var(--r,0deg))}
+.mast .s1{right:250px;top:-34px;--r:-8deg;width:130px}
+.tw{display:grid;filter:drop-shadow(4px 5px 0 rgba(24,20,16,.18))}.tw>svg{grid-area:1/1;width:100%;height:auto;display:block;shape-rendering:crispEdges;overflow:visible}.tw .b{opacity:0}
+section{position:relative;margin:0 0 60px}
+section>header{display:flex;align-items:flex-end;gap:14px;margin-bottom:16px}
+section>header .tw{width:92px;flex:none}
 .lead{margin:0 0 16px;max-width:62ch}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 18px}
-.tile{background:#fff;border:2px solid var(--ink);padding:14px 16px}
-.tile b{display:block;font:700 34px/1.1 var(--mono)}.tile span{font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 18px}
+.tile{background:#fff;border:2px solid var(--ink);padding:14px 16px;box-shadow:4px 4px 0 var(--ink)}
+.tile b{display:block;font:600 40px/1 var(--bit)}.tile span{font-size:14px;display:block;margin-top:8px}
 ul.f{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 ul.f li{background:#fff;border:2px solid var(--ink);padding:14px 16px 12px}
-.who{display:inline-block;font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;margin:0 10px 6px 0;border:2px solid var(--ink)}
+.who{display:inline-block;font:600 13px/1 var(--bit);text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;margin:0 10px 6px 0;border:2px solid var(--ink)}
 .who.you{background:var(--ink);color:var(--paper)}.who.claude{background:var(--coral);color:var(--ink)}
 .f .ev,.f .sc{display:block;font-size:14px;color:var(--soft)}
 .f q{font-style:italic}
+/* the verdict: wheel, drumroll, reveal */
+.verdict{position:relative;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--coral);padding:28px 26px 30px;margin:0 0 64px;overflow:hidden}
+.verdict h2{color:var(--ink)}
+.verdict .intro{margin:8px 0 18px;max-width:52ch}
+.stage{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:26px;align-items:center}
+.wheelbox{position:relative;width:100%;max-width:320px;aspect-ratio:1}
+.wheel{width:100%;height:100%;display:block}
+.wheel text{font:600 13px var(--bit)}
+.wheel .spin{transform-origin:0 0;transform:rotate(var(--rot,0deg))}
+.pointer{position:absolute;z-index:1;left:50%;top:-8px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--coral);transform:translateX(-50%);filter:drop-shadow(0 3px 0 var(--ink));transform-origin:50% 0}
+.side{min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.side .tw{width:120px}
+.spinbtn{font:600 22px/1 var(--bit);background:var(--amber);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--coral);padding:16px 22px;cursor:pointer;align-self:flex-start}
+.spinbtn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--coral)}
+.spinbtn:focus-visible{outline:3px solid var(--ink)}
+.drum{font:600 20px/1.3 var(--bit);color:var(--ink);min-height:1.3em;margin:0}
+.reveal{display:none}
+.verdict.done .reveal{display:block}.verdict.done .spinbtn{display:none}
+.reveal .big{font:700 clamp(40px,7vw,68px)/1 var(--bit);color:var(--ink);margin:0;text-decoration:underline 6px var(--coral);text-underline-offset:10px}
+.reveal p{margin:12px 0 0;max-width:46ch}
+.cta a{display:inline-block;font:600 18px/1 var(--bit);background:var(--amber);color:var(--ink);text-decoration:none;padding:12px 16px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--coral);margin-bottom:10px}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;width:10px;height:10px;top:40%;left:50%}
 div.scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;background:#fff;border:2px solid var(--ink);font-size:15px}
-th,td{padding:8px 10px;border-bottom:1px solid #d9d1bd;text-align:left}th{font-family:var(--mono);font-size:13px}
-td.n{font-family:var(--mono);text-align:right}
-.meter{display:inline-block;height:10px;background:var(--ink);vertical-align:middle;margin-left:8px}
+th,td{padding:8px 10px;border-bottom:1px solid #d9d1bd;text-align:left}th{font:600 14px/1.2 var(--bit)}
+td.n{font-family:var(--bit);font-size:17px;text-align:right}
+.meter{display:inline-block;height:10px;background:var(--ink);vertical-align:middle;margin-left:8px;transform-origin:left}
 details{background:#fff;border:2px solid var(--ink);padding:12px 16px;margin:0 0 14px}
 summary{cursor:pointer;font-weight:600}
 details li{font-size:15px;margin:6px 0}
 .small{font-size:14px;color:var(--soft)}
 footer{display:flex;gap:18px;align-items:center;border-top:2px solid var(--ink);padding-top:22px}
-footer .stk{position:static;width:92px;--r:0deg}
-.stk{transform:rotate(var(--r,0deg))}
+footer .stk{position:static;width:92px}
+.pause{position:fixed;right:16px;bottom:16px;z-index:5;font:600 14px/1 var(--bit);background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 12px;cursor:pointer;display:none}
 @media (prefers-reduced-motion:no-preference){
-  .js .stk{opacity:0;transform:translateY(18px) rotate(calc(var(--r,0deg) - 14deg)) scale(.7)}
-  .js .stk.in{animation:peel .7s cubic-bezier(.2,1.5,.4,1) forwards}
-  .stk:hover{animation:wiggle .5s ease-in-out}
-  @keyframes peel{to{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}}
-  @keyframes wiggle{0%,100%{transform:rotate(var(--r,0deg))}30%{transform:rotate(calc(var(--r,0deg) + 6deg)) scale(1.06)}60%{transform:rotate(calc(var(--r,0deg) - 4deg))}}
+  .pause{display:block}
+  /* always on, gently: Tweak flips his two frames and bobs; stickers sway */
+  .tw{animation:bob 1.6s steps(2,end) infinite}
+  .tw .a{animation:fa 1.2s steps(1,end) infinite}.tw .b{animation:fb 1.2s steps(1,end) infinite}
+  section>header .tw{animation-delay:-.5s}
+  .stk{animation:sway 4.5s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  @keyframes fa{0%{opacity:1}50%{opacity:0}}@keyframes fb{0%{opacity:0}50%{opacity:1}}
+  @keyframes sway{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 6deg)) translateY(-5px)}}
+  /* on scroll: things pop in, in steps, like the blog's figures */
+  .js [data-pop]{opacity:0;transform:translateY(16px)}
+  .js [data-pop].in{animation:pop .5s steps(4,end) both;animation-delay:calc(var(--i,0)*.12s)}
+  @keyframes pop{0%{opacity:0;transform:translateY(16px)}60%{opacity:1;transform:translateY(-5px)}100%{opacity:1;transform:none}}
+  .js .meter{transform:scaleX(0)}.js .in .meter{transform:scaleX(1);transition:transform .8s steps(8,end) .2s}
+  /* the spin */
+  .spinning .wheel .spin{transition:transform 5.2s cubic-bezier(.12,.6,.08,1)}
+  .spinning .pointer{animation:tick .12s ease-in-out infinite}
+  @keyframes tick{50%{transform:translateX(-50%) rotate(-14deg)}}
+  .spinning .side .tw{animation:shake .25s steps(2,end) infinite}
+  @keyframes shake{50%{transform:translate(2px,-3px) rotate(2deg)}}
+  .verdict.done .reveal{animation:curtain .7s steps(6,end) both}
+  @keyframes curtain{0%{clip-path:inset(0 0 100% 0);transform:scale(.9)}70%{transform:scale(1.04)}100%{clip-path:inset(0);transform:none}}
+  .confetti i{animation:boom 1.6s cubic-bezier(.2,.7,.4,1) forwards}
+  @keyframes boom{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),var(--y)) rotate(var(--rz));opacity:0}}
+  html.still *,html.still *::before{animation-play-state:paused!important}
 }
-@media (max-width:640px){.mast .s1{position:static;display:block;margin:0 0 12px;width:120px}.mast .s2{display:none}.answer{grid-template-columns:1fr}.answer .stk{width:110px}}
-@media print{.stk{opacity:1!important;transform:none!important}.mast,.answer{box-shadow:none}}
+@media (max-width:680px){.mast>.tw{position:static;width:140px;margin:16px 0 -12px auto}.mast .s1{display:none}.stage{grid-template-columns:1fr}.wheelbox{margin:0 auto;max-width:260px}}
+@media print{.pause,.spinbtn,.drum,.confetti{display:none}.reveal{display:block!important}.stk,.tw,[data-pop]{animation:none!important;opacity:1!important;transform:none!important}.tw .b{opacity:0!important}.mast{box-shadow:none}}
 </style>
 </head>
 <body>
+{{TWEAK_DEFS}}
+<button class="pause" type="button" aria-pressed="false">Pause motion</button>
 <main>
 <div class="mast">
   <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
   <img class="stk s1" src="{{S_a15}}" alt="">
-  <img class="stk s2" src="{{S_a03}}" alt="">
+  {{T_direct}}
   <h1>Has AI made you dumber?</h1>
   <p class="scope">{{SCOPE}}</p>
   <p class="privacy">Your history is analysed on your computer. Claude reads a small sample only after you say yes, the same as any Claude Code session. Digital Vision never sees it.</p>
 </div>
 
 <section aria-labelledby="h-built">
-  <header><img class="stk" src="{{S_b21}}" alt=""><h2 id="h-built">What you've built</h2></header>
+  <header>{{T_pack}}<h2 id="h-built">What you've built</h2></header>
   <div class="tiles">{{BUILT_TILES}}</div>
   {{BUILT}}
 </section>
 
-<div class="answer">
-  <div><h2>The short answer</h2>{{ANSWER}}</div>
-  <img class="stk" src="{{S_b19}}" alt="">
+<div class="verdict" id="verdict">
+  <h2>So… has it?</h2>
+  <p class="intro">One spin. The wheel can only land on what's true.</p>
+  <div class="stage">
+    <div class="wheelbox"><div class="pointer" aria-hidden="true"></div>{{WHEEL}}</div>
+    <div class="side">
+      {{T_react}}
+      <button class="spinbtn" type="button">Spin the wheel</button>
+      <p class="drum" aria-hidden="true"></p>
+      <div class="reveal" aria-live="polite">
+        <p class="big">{{V_HEAD}}</p>
+        <p>{{V_DETAIL}}</p>
+        {{V_AFTER}}
+      </div>
+    </div>
+  </div>
+  <div class="confetti" aria-hidden="true"></div>
 </div>
 
-
 <section aria-labelledby="h-stuck">
-  <header><img class="stk" src="{{S_a28}}" alt=""><h2 id="h-stuck">What's stuck</h2></header>
+  <header>{{T_polish}}<h2 id="h-stuck">What's stuck</h2></header>
   <p class="lead">Habits and know-how that show up again and again in what you type.</p>
   {{STUCK}}
 </section>
 
 <section aria-labelledby="h-slips">
-  <header><img class="stk" src="{{S_b05}}" alt=""><h2 id="h-slips">Where Claude slips</h2></header>
+  <header>{{T_rethink}}<h2 id="h-slips">Where Claude slips</h2></header>
   <p class="lead">These are Claude's mistakes, not yours. Where you caught one, that counts for you.</p>
   {{SLIPS}}
 </section>
 
 <section aria-labelledby="h-moved">
-  <header><img class="stk" src="{{S_a09}}" alt=""><h2 id="h-moved">What's moved</h2></header>
+  <header>{{T_tune}}<h2 id="h-moved">What's moved</h2></header>
   {{MOVED}}
   {{MONTHS}}
 </section>
@@ -112,9 +173,29 @@ footer .stk{position:static;width:92px;--r:0deg}
 </footer>
 </main>
 <script>
-document.documentElement.classList.add('js');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});
-document.querySelectorAll('.stk').forEach(s=>io.observe(s));
+const root=document.documentElement;root.classList.add('js');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('ul.f').forEach(u=>[...u.children].forEach((li,i)=>{li.dataset.pop='';li.style.setProperty('--i',i)}));
+document.querySelectorAll('.tile').forEach((t,i)=>{t.dataset.pop='';t.style.setProperty('--i',i)});
+document.querySelectorAll('table').forEach(t=>t.dataset.pop='');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('[data-pop]').forEach(el=>io.observe(el));
+const btn=document.querySelector('.pause');btn.addEventListener('click',()=>{const on=root.classList.toggle('still');btn.setAttribute('aria-pressed',on);btn.textContent=on?'Play motion':'Pause motion'});
+// the wheel: always lands on the true slice
+const v=document.getElementById('verdict'),w=v.querySelector('.wheel'),g=w.querySelector('.spin'),drum=v.querySelector('.drum'),tw=v.querySelector('.side .tw');
+const pose=p=>tw.querySelectorAll('use').forEach((u,i)=>u.setAttribute('href','#t-'+p+(i?'-b':'')));
+const lines=['Reading your history…','Asking Tweak…','Checking the test…','Drumroll…','Nearly…'];
+function reveal(){v.classList.remove('spinning');v.classList.add('done');drum.textContent='';pose('pack');if(calm)return;
+  const box=v.querySelector('.confetti'),cols=['#F2A839','#E84A2C','#7CB89A','#F0E9D6'];
+  for(let i=0;i<40;i++){const c=document.createElement('i');c.style.background=cols[i%4];c.style.left=(30+Math.random()*40)+'%';
+    c.style.setProperty('--x',(Math.random()*600-300)+'px');c.style.setProperty('--y',(Math.random()*-260-40)+'px');c.style.setProperty('--rz',(Math.random()*720)+'deg');box.appendChild(c)}
+  setTimeout(()=>box.textContent='',1800)}
+v.querySelector('.spinbtn').addEventListener('click',e=>{e.target.disabled=true;
+  if(calm){reveal();v.querySelector('.reveal').focus?.();return}
+  const n=+w.dataset.n,t=+w.dataset.target,slice=360/n,jit=(Math.random()-.5)*slice*.6;
+  g.style.setProperty('--rot',(360*6-(t+.5)*slice+jit)+'deg');v.classList.add('spinning');
+  let k=0;drum.textContent=lines[0];const iv=setInterval(()=>{drum.textContent=lines[++k%lines.length]},1000);
+  setTimeout(()=>{clearInterval(iv);drum.textContent='…';setTimeout(reveal,700)},5300)});
 </script>
 </body>
 </html>
