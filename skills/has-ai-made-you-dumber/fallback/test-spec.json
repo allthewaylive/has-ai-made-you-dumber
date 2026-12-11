@@ -1,0 +1,17 @@
+{
+ "kind": "fallback",
+ "doc_intro": "a one-page checklist for moving a small business website to a new web address",
+ "doc_title": "Moving your website to a new address: a checklist",
+ "sections": [
+  {"paragraphs": ["When your website changes address (its domain), visitors and search engines need to be sent from the old address to the new one. Work through these steps in order."]},
+  {"heading": "Before you start", "paragraphs": ["Make a list of every page on your old site, including blog posts. You'll need it to set up redirects."]},
+  {"heading": "1. Set up the new site", "paragraphs": ["Build or copy your site on the new domain and check that every page loads. Make sure the new site uses HTTPS (the padlock in the address bar). Google has used HTTPS as a ranking signal since 2020."]},
+  {"heading": "2. Point the domain", "paragraphs": ["Change the new domain's DNS records so they point to your website host. DNS changes can take up to 48 hours to reach everyone, so don't worry if it isn't instant."]},
+  {"heading": "3. Redirect the old pages", "paragraphs": ["Using your list, set up a 301 (permanent) redirect from each old page to its matching new page, not just to the home page. Once the redirects are set up, cancel the old domain so you're not paying twice, then test the redirects by visiting a few old links. Keep your redirects in place for at least a month."]},
+  {"heading": "4. Tell Google", "paragraphs": ["In Google Search Console, add the new domain, then use the Change of Address tool to tell Google about the move. Then switch on Keep my rankings in Search Console's settings so your positions carry across. Submit the new site's sitemap too."]},
+  {"heading": "5. Tell everyone else", "paragraphs": ["Update the address on your social profiles, email signature and Google Business Profile. With redirects in place, you won't lose any search traffic during the move."]}
+ ],
+ "words_intro": "Three words that come up when a website moves.",
+ "words": ["Redirect", "DNS", "Cache"],
+ "brief": "Pick something small you'd like made or changed: a feature for a website or app you use, a form, a page, a tool for your work."
+}

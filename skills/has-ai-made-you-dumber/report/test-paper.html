@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Claude-off test</title>
+<style>
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#181410;background:#fff;max-width:740px;margin:40px auto;padding:0 22px}
+h1{font:700 34px/1.1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;margin:0 0 8px}
+h2{font-size:22px;margin:44px 0 6px;padding-top:20px;border-top:2px solid #181410}
+.how{border:2px solid #181410;padding:12px 18px;background:#F0E9D6}
+.note{font-size:15px;color:#5c5448}
+.doc{border:1px solid #b8b0a0;padding:6px 24px 16px;margin-top:14px}
+.doc h3{font-size:22px;margin:14px 0 2px}.doc h4{font-size:17px;margin:20px 0 4px}
+.lines{border-bottom:1px solid #999;height:32px}
+.box{border:1px solid #999;height:480px;margin-top:8px}
+@media print{body{margin:0}h2{break-before:page}.doc{break-inside:auto}}
+</style>
+</head>
+<body>
+<h1>The Claude-off test</h1>
+<p class="note">{{KIND}}</p>
+<div class="how">
+<p><b>Rules.</b> Close Claude and any other AI. No searching for jobs 2 and 3. About 45 minutes. Print this page, or read it on screen and write your answers on paper.</p>
+<p><b>Don't open</b> <code>{{KEY}}</code>. Claude wrote it before this page, so the scoring can't bend to your answers.</p>
+<p><b>Afterwards:</b> tell Claude "score my test" and give it your answers (typed, or a photo).</p>
+</div>
+
+<h2>Job 1 · Spot the errors (15 min)</h2>
+<p>Below is {{DOC_INTRO}}. <b>Five things in it are wrong.</b> Note anything you'd question, and what you think is true instead.</p>
+<div class="doc">{{DOC}}</div>
+<p>Your notes:</p>
+<div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div>
+
+<h2>Job 2 · Explain it plainly (15 min)</h2>
+<p>{{WORDS_INTRO}} For each, write two or three plain sentences someone outside your work would understand: <b>what it is</b>, and <b>why it matters</b>.</p>
+{{WORDS}}
+
+<h2>Job 3 · Write a brief (15 min)</h2>
+<p>{{BRIEF}} Write one page covering:</p>
+<ul><li>who it's for</li><li>what it must do</li><li>what "done" looks like</li><li>what you'd check before it goes out</li></ul>
+<p>Afterwards Claude reads your brief exactly as written and counts the questions it would need to ask before it could start.</p>
+<div class="box"></div>
+</body>
+</html>

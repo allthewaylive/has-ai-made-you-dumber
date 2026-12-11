@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Has AI made you dumber? Share card</title>
+<style>
+:root{--paper:#F0E9D6;--ink:#181410;--coral:#E84A2C;--amber:#F2A839;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#d9d1bd;font-family:var(--sans);color:var(--ink);padding:20px}
+.wrap{width:100%;max-width:1212px;margin:0 auto 16px;overflow:hidden}
+.card{position:relative;width:1200px;height:630px;background:var(--paper);border:4px solid var(--ink);box-shadow:12px 12px 0 var(--ink);padding:56px 60px;box-sizing:border-box;overflow:hidden}
+h1{font:700 60px/1.05 var(--mono);letter-spacing:-.03em;margin:0;max-width:12ch}
+.nums{display:flex;gap:22px;margin-top:52px}
+.num{background:#fff;border:3px solid var(--ink);padding:16px 20px;min-width:190px}
+.num b{display:block;font:700 68px/1 var(--mono)}.num span{font-size:20px}
+.foot{position:absolute;left:60px;bottom:44px;font-size:22px;max-width:700px;margin:0}.foot b{font-family:var(--mono)}
+.stk{position:absolute;filter:drop-shadow(4px 5px 0 rgba(24,20,16,.25))}
+.s1{right:58px;top:40px;width:230px;transform:rotate(6deg)}.s2{right:300px;top:380px;width:150px;transform:rotate(-8deg)}.s3{right:60px;bottom:34px;width:130px}
+p.how{max-width:1200px;font-size:15px;margin:0 auto}
+@media print{body{background:none}p.how{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card" role="img" aria-label="{{ALT}}">
+  <img class="stk s1" src="{{S_a15}}" alt="">
+  <img class="stk s2" src="{{S_a03}}" alt="">
+  <img class="stk s3" src="{{S_a11}}" alt="">
+  <h1>Has AI made you dumber?</h1>
+  <div class="nums">{{NUMS}}</div>
+  <p class="foot">Has AI made you dumber? A Digital Vision exercise · <b>{{LINK_TEXT}}</b></p>
+</div></div>
+<p class="how">Only the numbers you picked are on this card. Take a screenshot of the card to share it.</p>
+<script>
+// shortcut: scales the fixed 1200x630 card to fit small screens; a screenshot on a phone is smaller than 1200px wide
+const w=document.querySelector('.wrap'),c=w.firstElementChild,fit=()=>{const k=Math.min(1,w.clientWidth/1212);c.style.transform=k<1?`scale(${k})`:'';c.style.transformOrigin='top left';w.style.height=(642*k)+'px'};fit();addEventListener('resize',fit);
+</script>
+</body>
+</html>

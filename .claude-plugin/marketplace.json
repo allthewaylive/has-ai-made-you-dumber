@@ -1,0 +1,13 @@
+{
+  "name": "has-ai-made-you-dumber",
+  "owner": { "name": "Digital Vision", "url": "https://wearedigitalvision.com" },
+  "metadata": { "description": "Has AI made you dumber? A Digital Vision exercise for Claude Code users.", "version": "1.0.0" },
+  "plugins": [
+    {
+      "name": "has-ai-made-you-dumber",
+      "description": "Look back over your own Claude Code history and take a Claude-off test built from your own work.",
+      "source": "./",
+      "version": "1.0.0"
+    }
+  ]
+}

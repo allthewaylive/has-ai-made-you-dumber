@@ -1,0 +1,10 @@
+{
+  "name": "has-ai-made-you-dumber",
+  "version": "1.0.0",
+  "description": "Look back over your own Claude Code history: what you've built, what's stuck, where Claude slips, what's moved, and a Claude-off test from your own work.",
+  "author": { "name": "Digital Vision", "url": "https://wearedigitalvision.com" },
+  "homepage": "https://wearedigitalvision.com/has-ai-made-you-dumber",
+  "repository": "https://github.com/allthewaylive/has-ai-made-you-dumber",
+  "license": "MIT",
+  "keywords": ["reflection", "history", "learning", "skills"]
+}

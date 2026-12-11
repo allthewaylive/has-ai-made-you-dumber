@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root{--paper:#F0E9D6;--ink:#181410;--coral:#E84A2C;--amber:#F2A839;--mint:#7CB89A;--soft:#5c5448;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+main{max-width:860px;margin:0 auto;padding:40px 22px 80px}
+a{color:var(--ink);text-underline-offset:3px}
+a:focus-visible,.scroll:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2{font-family:var(--mono);letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,7vw,68px);max-width:11ch}
+h2{font-size:28px}
+.mast{position:relative;border:2px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink);padding:34px 30px 30px;margin-bottom:44px}
+.bar{display:flex;gap:6px;position:absolute;top:10px;right:12px}.bar i{width:12px;height:12px;border:2px solid var(--ink)}
+.scope{font-family:var(--mono);font-size:14px;margin:18px 0 0}
+.privacy{font-size:15px;margin:10px 0 0;max-width:46ch}
+.stk{position:absolute;width:150px;height:auto;filter:drop-shadow(3px 4px 0 rgba(24,20,16,.25))}
+.mast .s1{right:26px;top:28px;--r:6deg}.mast .s2{right:36px;bottom:-38px;width:130px;--r:-7deg}
+.answer{margin-top:0;display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:center;background:var(--amber);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px 26px;margin:0 0 50px}
+.answer p{margin:6px 0 0}.answer .stk{position:static;width:150px;--r:4deg}
+section{position:relative;margin:0 0 54px}
+section>header{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+section>header .stk{position:static;width:96px;--r:-5deg}
+.lead{margin:0 0 16px;max-width:62ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 18px}
+.tile{background:#fff;border:2px solid var(--ink);padding:14px 16px}
+.tile b{display:block;font:700 34px/1.1 var(--mono)}.tile span{font-size:14px}
+ul.f{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.f li{background:#fff;border:2px solid var(--ink);padding:14px 16px 12px}
+.who{display:inline-block;font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;margin:0 10px 6px 0;border:2px solid var(--ink)}
+.who.you{background:var(--ink);color:var(--paper)}.who.claude{background:var(--coral);color:var(--ink)}
+.f .ev,.f .sc{display:block;font-size:14px;color:var(--soft)}
+.f q{font-style:italic}
+div.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;border:2px solid var(--ink);font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid #d9d1bd;text-align:left}th{font-family:var(--mono);font-size:13px}
+td.n{font-family:var(--mono);text-align:right}
+.meter{display:inline-block;height:10px;background:var(--ink);vertical-align:middle;margin-left:8px}
+details{background:#fff;border:2px solid var(--ink);padding:12px 16px;margin:0 0 14px}
+summary{cursor:pointer;font-weight:600}
+details li{font-size:15px;margin:6px 0}
+.small{font-size:14px;color:var(--soft)}
+footer{display:flex;gap:18px;align-items:center;border-top:2px solid var(--ink);padding-top:22px}
+footer .stk{position:static;width:92px;--r:0deg}
+.stk{transform:rotate(var(--r,0deg))}
+@media (prefers-reduced-motion:no-preference){
+  .js .stk{opacity:0;transform:translateY(18px) rotate(calc(var(--r,0deg) - 14deg)) scale(.7)}
+  .js .stk.in{animation:peel .7s cubic-bezier(.2,1.5,.4,1) forwards}
+  .stk:hover{animation:wiggle .5s ease-in-out}
+  @keyframes peel{to{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}}
+  @keyframes wiggle{0%,100%{transform:rotate(var(--r,0deg))}30%{transform:rotate(calc(var(--r,0deg) + 6deg)) scale(1.06)}60%{transform:rotate(calc(var(--r,0deg) - 4deg))}}
+}
+@media (max-width:640px){.mast .s1{position:static;display:block;margin:0 0 12px;width:120px}.mast .s2{display:none}.answer{grid-template-columns:1fr}.answer .stk{width:110px}}
+@media print{.stk{opacity:1!important;transform:none!important}.mast,.answer{box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="mast">
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img class="stk s1" src="{{S_a15}}" alt="">
+  <img class="stk s2" src="{{S_a03}}" alt="">
+  <h1>Has AI made you dumber?</h1>
+  <p class="scope">{{SCOPE}}</p>
+  <p class="privacy">Your history is analysed on your computer. Claude reads a small sample only after you say yes, the same as any Claude Code session. Digital Vision never sees it.</p>
+</div>
+
+<section aria-labelledby="h-built">
+  <header><img class="stk" src="{{S_b21}}" alt=""><h2 id="h-built">What you've built</h2></header>
+  <div class="tiles">{{BUILT_TILES}}</div>
+  {{BUILT}}
+</section>
+
+<div class="answer">
+  <div><h2>The short answer</h2>{{ANSWER}}</div>
+  <img class="stk" src="{{S_b19}}" alt="">
+</div>
+
+
+<section aria-labelledby="h-stuck">
+  <header><img class="stk" src="{{S_a28}}" alt=""><h2 id="h-stuck">What's stuck</h2></header>
+  <p class="lead">Habits and know-how that show up again and again in what you type.</p>
+  {{STUCK}}
+</section>
+
+<section aria-labelledby="h-slips">
+  <header><img class="stk" src="{{S_b05}}" alt=""><h2 id="h-slips">Where Claude slips</h2></header>
+  <p class="lead">These are Claude's mistakes, not yours. Where you caught one, that counts for you.</p>
+  {{SLIPS}}
+</section>
+
+<section aria-labelledby="h-moved">
+  <header><img class="stk" src="{{S_a09}}" alt=""><h2 id="h-moved">What's moved</h2></header>
+  {{MOVED}}
+  {{MONTHS}}
+</section>
+
+<section aria-labelledby="h-how">
+  <header><h2 id="h-how">How this was worked out</h2></header>
+  {{READ}}
+  {{CLEANING}}
+</section>
+
+<footer>
+  <img class="stk" src="{{S_a11}}" alt="Digital Vision badge">
+  <p class="small">Has AI made you dumber? A Digital Vision exercise. <a href="{{LINK}}">{{LINK_TEXT}}</a><br>This report is yours and stays on your computer unless you share it.</p>
+</footer>
+</main>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('.stk').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
