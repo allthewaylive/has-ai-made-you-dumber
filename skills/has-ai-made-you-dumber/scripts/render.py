@@ -124,12 +124,12 @@ def lint(f, t):
     return bad
 
 
-def findings_html(items):
+def findings_html(items, how='quoted exactly as typed'):
     if not items: return '<p class="small">Nothing to show here from this history.</p>'
     out = []
     for x in items:
         who = 'You' if x['whose'] == 'you' else 'Claude'
-        q = f' <q>{e(x["quote"])}</q> <span class="small">(quoted exactly as typed)</span> Then: {e(x["then"])}' if x.get('quote') else ''
+        q = f' <q>{e(x["quote"])}</q> <span class="small">({how})</span> Then: {e(x["then"])}' if x.get('quote') else ''
         out.append(f'<li><span class="who {x["whose"]}">{who}</span>{e(x["text"])}{q}'
                    f'<span class="ev">How we know: {e(x["evidence"])}</span><span class="sc">Scope: {e(x["scope"])}</span></li>')
     return '<ul class="f">' + ''.join(out) + '</ul>'
@@ -200,7 +200,7 @@ def read_html(f):
         return '<p>You chose not to let Claude read a sample, so everything here comes from counts made on your computer.</p>'
     items = ''.join(f'<li>{e(x.get("date", ""))}: “{e(x["text"])}” <span class="small">({e(x.get("used", "read"))})</span></li>' for x in r.get('items', []))
     docs = ''.join(f'<li>{e(d)}</li>' for d in r.get('documents', []))
-    return (f'<details><summary>Exactly what Claude read: {len(r.get("items", []))} messages</summary><p class="small">Quoted exactly as typed. This list is only for you: cut it before you share this report.</p><ul>{items}</ul></details>'
+    return (f'<details><summary>Exactly what Claude read: {len(r.get("items", []))} messages</summary><p class="small">{"Typos fixed at your request; words and order as you typed them" if r.get("typos_fixed") else "Quoted exactly as typed"}. This list is only for you: cut it before you share this report.</p><ul>{items}</ul></details>'
             + (f'<details><summary>Documents Claude read to build your test: {len(r.get("documents", []))}</summary><ul>{docs}</ul></details>' if docs else ''))
 
 
@@ -216,9 +216,10 @@ def report(t, f, out):
     bad = lint(f, t)
     if bad:
         print('Report not written. Fix these first:\n- ' + '\n- '.join(bad), file=sys.stderr); return 1
+    how = 'typos fixed at your request' if f.get('read', {}).get('typos_fixed') else 'quoted exactly as typed'
     page = fill('template.html', TITLE='Has AI made you dumber? Your report', SCOPE=e(scope_line(t)),
                 **answer_html(t, f.get('test', {})), BUILT_TILES=tiles(t), BUILT=findings_html(f['built']),
-                STUCK=findings_html(f.get('stuck', [])), SLIPS=findings_html(f.get('slips', [])), MOVED=findings_html(f.get('moved', [])),
+                STUCK=findings_html(f.get('stuck', []), how), SLIPS=findings_html(f.get('slips', []), how), MOVED=findings_html(f.get('moved', [])),
                 MONTHS=months_html(t), READ=read_html(f), CLEANING=cleaning_html(t), LINK=LINK, LINK_TEXT=LINK_TEXT)
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, 'report.html'), 'w').write(page)
@@ -279,6 +280,7 @@ def selftest():
     d = tempfile.mkdtemp()
     assert report(t, good, d) == 0
     page = open(os.path.join(d, 'report.html')).read()
+    assert 'quoted exactly as typed' in page
     assert page.index("What you've built") < page.index('Spin the wheel') < page.index('Where Claude slips') and 'nothing leaves' not in page.lower()
     assert 'data:image/webp;base64,' in page
     card(t, good, ['buttons', 'words'], d)

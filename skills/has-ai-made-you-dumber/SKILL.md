@@ -69,6 +69,7 @@ Write `~/has-ai-made-you-dumber/findings.json`:
 - **built** (never empty): what they have directed and shipped. Use projects, sessions, commits and the sample. Commits under their email were mostly made by Claude at their direction: say "commits in your repos", not "code you wrote".
 - **stuck:** habits and words that recur. **slips:** Claude's mistakes only (`whose: "claude"`). **moved:** changes month to month (for example shorter messages because context does the work, and reply-button picks are part of that). Say what the change is, not what it means about them.
 - A quote needs `"quote"`, `"context_checked": true` and `"then"` (what happened next).
+- Quote exactly as typed. If they ask you to fix their typos, fix spelling and punctuation only in every `quote` and every `read.items[].text` (never change, add or reorder words beyond fixing a misspelt one; check names against the conversation rather than guessing), set `"read": {"typos_fixed": true, ...}`, and re-render. The report then says "typos fixed at your request" instead of "quoted exactly as typed".
 - Three to five findings per section is plenty.
 - Things an independent review caught, so get them right first time:
   - A slip needs evidence of the slip itself. Claude answering honestly when asked ("No, not everything") is not a slip.
