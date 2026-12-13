@@ -16,7 +16,7 @@ All files go in one folder: `~/has-ai-made-you-dumber/` (make it if needed). `<s
 3. **No feelings.** Never describe how they felt or their state of mind. Say what they did. Never quote doubt ("I'm not sure", "this is complex for me") without what they did next.
 4. **Scope every number.** Which computer, which dates, counted when. Never say "never" or "always" from partial data. Claude Code only keeps recent transcripts by default, so say what's missing.
 5. **No score from the history.** The history shows patterns in three parts: what's stuck, where Claude slips, what's moved. The answer to "dumber?" comes only from their Claude-off test.
-6. **Privacy wording, exactly:** "Your history is analysed on your computer. Claude reads a small sample only after you say yes, the same as any Claude Code session. Digital Vision never sees it." Never say "nothing leaves your computer": what you read goes through Anthropic like any session.
+6. **Privacy wording, exactly:** "Your history is counted on your computer. Claude reads a small sample only after you say yes, and that sample goes to Anthropic like anything else in a Claude Code session. The skill sends nothing to Digital Vision, so we never see it unless you share it." Never say "nothing leaves your computer": what you read goes through Anthropic like any session.
 
 `render.py report` checks what a script can (labels, scope, quotes, feelings words, "never/always") and refuses to write the report until the findings pass. Fix the findings; never weaken the check.
 

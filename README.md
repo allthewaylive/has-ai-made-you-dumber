@@ -7,7 +7,7 @@ A Claude Code skill that looks back over your own Claude Code history and gives 
 
 You can also make a **share card**. It shows only the numbers you pick, and none of your messages.
 
-Your history is analysed on your computer. Claude reads a small sample only after you say yes, the same as any Claude Code session. Digital Vision never sees it.
+Your history is counted on your computer. Claude reads a small sample only after you say yes, and that sample goes to Anthropic like anything else in a Claude Code session. The skill sends nothing to Digital Vision, so we never see it unless you share it.
 
 ## Install
 
@@ -62,6 +62,8 @@ Python 3.8 or later, standard library only, with no network calls.
 
 ## Licence
 
-MIT for the code. The sticker artwork is © Digital Vision; see [LICENSE](LICENSE).
+MIT for the code. The sticker artwork and Tweak the mascot are © Digital Vision. The embedded fonts are under the SIL Open Font License 1.1. See [LICENSE](LICENSE).
+
+Not made, endorsed or sponsored by Anthropic. Claude and Claude Code are trade marks of Anthropic PBC.
 
 Has AI made you dumber? A Digital Vision exercise. [wearedigitalvision.com](https://wearedigitalvision.com)
