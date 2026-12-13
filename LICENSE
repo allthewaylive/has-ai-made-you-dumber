@@ -25,4 +25,4 @@ The sticker artwork in skills/has-ai-made-you-dumber/report/stickers/ is
 © Digital Vision and is not covered by the MIT licence above. You may use it
 unchanged inside reports and cards made by this skill.
 
-The embedded fonts Bitcount Prop Single and Plus Jakarta Sans are under the SIL Open Font License 1.1 (https://openfontlicense.org), not MIT. Tweak, the mascot, is Digital Vision artwork and is also excluded from the MIT licence.
+The embedded fonts Bitcount Prop Single and Plus Jakarta Sans are under the SIL Open Font License 1.1, not MIT. Their copyright notices and the full licence are in skills/has-ai-made-you-dumber/report/fonts/OFL-BitcountPropSingle.txt and OFL-PlusJakartaSans.txt. The .woff2 files there are subsets of the originals; neither font has a Reserved Font Name. Tweak, the mascot, is Digital Vision artwork and is also excluded from the MIT licence.
